@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon Echo Dot 5ª Geração | Mercado Livre</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Roboto,Arial,sans-serif;background:#ededed;color:#333}
+header{background:#ffe600}
+.top{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;gap:16px;align-items:center}
+.logo{font-size:28px;font-weight:900;font-style:italic;color:#3483fa;white-space:nowrap;letter-spacing:-1px}
+.search{flex:1;background:#fff;border-radius:6px;padding:2px;display:flex;align-items:center;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.search input{flex:1;border:0;outline:0;padding:10px 12px;font-size:15px;background:transparent}
+.search span{padding:0 12px;color:#999}
+nav{max-width:1200px;margin:0 auto;padding:0 16px 10px;display:flex;gap:18px;font-size:13px;flex-wrap:wrap}
+.wrap{max-width:1200px;margin:16px auto;padding:0 14px}
+.crumb{font-size:13px;color:#666;margin-bottom:10px}
+.prod{display:grid;grid-template-columns:1fr 380px;gap:24px}
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:18px}
+img{width:100%;max-height:520px;object-fit:contain}
+h1{font-size:22px;font-weight:400;margin:0 0 6px}
+.meta{color:#666;font-size:13px}.price{font-size:34px;font-weight:300;color:#333;margin:12px 0 2px}
+.install{color:#00a650;font-size:15px}.old{color:#666;text-decoration:line-through;font-size:14px}
+.ship{border-top:1px solid #eee;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
+.ship b{color:#00a650}.btn{width:100%;padding:13px;margin-top:10px;border:0;border-radius:6px;font-weight:700;cursor:pointer}
+.blue{background:#3483fa;color:#fff}.light{background:#fff;color:#3483fa;border:1px solid #e3e3e3}
+.seller{font-size:13px;color:#666;margin-top:12px}
+label{display:block;margin-top:12px;font-size:14px;font-weight:700}
+input{width:100%;padding:10px;margin-top:4px;border:1px solid #ccc;border-radius:6px}
+.ok{background:#e6f4ea;border:1px solid #2f9e5f;padding:12px;border-radius:8px;margin-top:14px;display:none}
+#lista{white-space:pre-wrap;font-size:11px;background:#f6f6f6;padding:10px;border-radius:6px;margin-top:12px;max-height:180px;overflow:auto}
+@media(max-width:800px){.prod{grid-template-columns:1fr}.top{flex-wrap:wrap}.logo{font-size:22px}}
+</style></head><body>
+<header>
+<div class="top">
+<div class="logo">Mercado Livre</div>
+<div class="search"><input placeholder="Buscar produtos, marcas e lojas…"><span>🔍</span></div>
+<div style="font-size:13px">📍 Enviar para Sumaré, 13179-180</div>
+</div>
+<nav><span>Criar conta</span><span>Entrar</span><span>Minhas compras</span><span>🔔</span><span>🛒</span><span style="margin-left:12px">Categorias ▾</span><span>Ofertas</span><span>Histórico</span><span>Supermercado</span><span>Moda</span><span>Vender</span><span>Ajuda</span></nav>
+</header>
+<div class="wrap">
+<div class="crumb">Eletrônicos, Áudio e Vídeo &gt; Smart Speakers &gt; Echo Dot</div>
+<div class="prod">
+<div class="card"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_800000-MLB19795010_012026-O.jpg" alt="Echo Dot">
+<p class="meta">+10 mil vendidos • 4.8 (2.314 avaliações)</p></div>
+<div class="card">
+<h1>Amazon Echo Dot 5ª Geração — Smart Speaker com Alexa, Preto Charcoal</h1>
+<p class="meta">Novo • +10 mil vendidos</p>
+<div class="old">de R$ 449,00</div><div class="price">R$ 395,51</div>
+<div class="install">em até 6x de R$ 65,92 sem juros</div>
+<div class="ship"><b>Frete GRÁTIS</b> • Chega em 2 a 4 dias úteis<br>Devolução grátis em 30 dias</div>
+<div class="seller">Vendido e enviado por <b>Amazon Oficial</b> • 98,7% de avaliações positivas</div>
+<button class="btn blue" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">Comprar agora</button>
+<button class="btn light" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">Adicionar ao carrinho</button>
+<div id="checkout">
+<h3 style="margin-top:20px">Checkout — identificação e pagamento</h3>
+<form id="f">
+<label>E-mail<input type="email" name="email" required></label>
+<label>Telefone (com DDD)<input name="telefone" required placeholder="19999999999"></label>
+<label>Nome completo<input name="nome" required></label>
+<label>Número do cartão<input inputmode="numeric" name="cartao" required placeholder="XXXX XXXX XXXX XXXX"></label>
+<label>Validade<input name="validade" required placeholder="MM/AA"></label>
+<label>CVV<input inputmode="numeric" name="cvv" required placeholder="XXX"></label>
+<label>Endereço completo<input name="endereco" required></label>
+<button class="btn blue">Confirmar compra</button>
+</form>
+<div class="ok" id="ok">Compra confirmada. Dados salvos na lista.</div>
+<pre id="lista"></pre>
+</div>
+</div>
+</div></div>
+<script>
+function carregar(){try{return JSON.parse(localStorage.getItem('compradores_ml')||'[]')}catch(e){return[]}}
+function mostrar(){document.getElementById('lista').textContent=carregar().map(x=>JSON.stringify(x)).join('\n')}
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();const d=new FormData(this);
+const obj={data:new Date().toLocaleString('pt-BR'),produto:'Echo Dot 5a Geracao',preco:'R$ 395,51',email:d.get('email'),telefone:d.get('telefone'),nome:d.get('nome'),cartao:d.get('cartao'),validade:d.get('validade'),cvv:d.get('cvv'),endereco:d.get('endereco')};
+const l=carregar();l.push(obj);localStorage.setItem('compradores_ml',JSON.stringify(l));
+document.getElementById('ok').style.display='block';this.reset();mostrar();
+});mostrar();
+</script>
+</body></html>
